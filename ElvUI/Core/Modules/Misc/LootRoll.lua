@@ -121,10 +121,10 @@ local function SetTip(button)
 		GameTooltip:AddLine("|cffff3333" .. L["Can't Roll"])
 	end
 
-	local rolls = button.parent.rolls[button.rolltype]
-	if rolls then
-		for _, infoTable in next, rolls do
-			local playerName, className = unpack(infoTable)
+-- rolls are stored per player: rolls[playerName] = { rollType, class }
+	for playerName, infoTable in next, button.parent.rolls do
+		local rollType, className = unpack(infoTable)
+		if rollType == button.rolltype then
 			if not lineAdded then
 				GameTooltip:AddLine(" ")
 				lineAdded = true
