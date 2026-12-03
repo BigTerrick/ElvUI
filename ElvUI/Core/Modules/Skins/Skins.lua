@@ -1,3 +1,4 @@
+-- Scrollbar adjustment: narrow the visible track and thumb by 2 pixels total; arrow buttons remain unchanged.
 local E, L, V, P, G = unpack(ElvUI)
 local S = E:GetModule("Skins")
 local LibStub = _G.LibStub
@@ -776,8 +777,8 @@ do
 
 		frame:StripTextures()
 		frame:CreateBackdrop(template or "Transparent", nil, nil, nil, nil, nil, nil, nil, true)
-		frame.backdrop:Point("TOPLEFT", upButton or frame, upButton and "BOTTOMLEFT" or "TOPLEFT", 0, 1)
-		frame.backdrop:Point("BOTTOMRIGHT", downButton or frame, upButton and "TOPRIGHT" or "BOTTOMRIGHT", 0, -1)
+		frame.backdrop:Point("TOPLEFT", upButton or frame, upButton and "BOTTOMLEFT" or "TOPLEFT", 2, 2)
+		frame.backdrop:Point("BOTTOMRIGHT", downButton or frame, upButton and "TOPRIGHT" or "BOTTOMRIGHT", -2, -2)
 
 		if frame.Background then
 			frame.Background:Hide()
@@ -808,7 +809,7 @@ do
 
 			if thumb.backdrop then
 				if not thumbX then
-					thumbX = 0
+					thumbX = 2
 				end
 				if not thumbY then
 					thumbY = 0
