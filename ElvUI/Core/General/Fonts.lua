@@ -5,6 +5,7 @@ local _G = _G
 local next = next
 local strsub = strsub
 local strmatch = strmatch
+local hooksecurefunc = hooksecurefunc -- Cache Blizzard hook function for the objective tracker update hook.
 
 local FontMap = {
 	worldzone = { object = _G.ZoneTextFont },
@@ -47,6 +48,47 @@ function E:MapFont(object, font, size, outline)
 	object.size = size
 	object.outline = outline
 end
+
+-- Objective Text font support: Blizzard's WatchFrame lines are not included in FontMap.
+local function UpdateObjectiveFonts() -- Apply the configured font whenever the tracker is refreshed.
+	if not E.db or not E.db.general or not E.db.general.fonts then -- Avoid access before the profile is initialized.
+		return -- Stop until ElvUI's profile settings are available.
+	end
+
+	local opt = E.db.general.fonts.objective -- Read the Objective Text options from the active profile.
+	local font, size, outline -- Hold the selected font settings when the option is enabled.
+
+	if opt and opt.enable then -- Only use the custom font when Objective Text is enabled.
+		font = LSM:Fetch("font", opt.font) -- Resolve the selected SharedMedia font path.
+		size = opt.size -- Use the configured Objective Text size.
+		outline = opt.outline -- Use the configured Objective Text outline.
+	end
+
+	local lineGroups = { WATCHFRAME_TIMERLINES, WATCHFRAME_ACHIEVEMENTLINES, WATCHFRAME_QUESTLINES } -- Include timer, achievement, and quest tracker lines.
+	for _, lines in next, lineGroups do -- Process each WatchFrame line group.
+		if lines then -- Some line groups may not exist until the tracker is initialized.
+			for _, line in next, lines do -- Process each active line in the group.
+				if line.text then -- Apply the font to the line's main text when present.
+					if font then -- A font value means the custom option is enabled.
+						E:SetFont(line.text, font, size, outline) -- Apply the selected font, size, and outline.
+					else -- The option is disabled; restore the Blizzard tracker template.
+						line.text:SetFontObject(_G.WatchFontTemplate) -- Restore the default WatchFrame text font.
+					end
+				end
+
+				if line.dash then -- Apply the same font to the dash separator when present.
+					if font then -- Keep the separator consistent with the objective text.
+						E:SetFont(line.dash, font, size, outline) -- Apply the selected font settings to the dash.
+					else -- Restore the default separator font when the option is disabled.
+						line.dash:SetFontObject(_G.WatchFontTemplate) -- Restore the Blizzard tracker template font.
+					end
+				end
+			end
+		end
+	end
+end
+
+hooksecurefunc("WatchFrame_Update", UpdateObjectiveFonts) -- Reapply the custom font after Blizzard updates the objective tracker.
 
 function E:SetFont(obj, font, size, style, sR, sG, sB, sA, sX, sY, r, g, b, a)
 	if not obj then
@@ -141,6 +183,9 @@ function E:UpdateBlizzardFonts()
 		E:MapFont(FontMap.worldsubzone, NORMAL, (blizz and 24) or unscale or huge, outline)
 		E:MapFont(FontMap.worldzone, NORMAL, (blizz and 25) or unscale or mega, outline)
 	end
+
+	-- custom Objective Text font settings
+	UpdateObjectiveFonts() -- Apply the Objective Text options when ElvUI refreshes Blizzard fonts.
 
 	-- custom font settings
 	for name, data in next, FontMap do
