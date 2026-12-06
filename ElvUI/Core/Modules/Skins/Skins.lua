@@ -1,4 +1,3 @@
--- Scrollbar adjustment: narrow the visible track and thumb by 2 pixels total; arrow buttons remain unchanged.
 local E, L, V, P, G = unpack(ElvUI)
 local S = E:GetModule("Skins")
 local LibStub = _G.LibStub
