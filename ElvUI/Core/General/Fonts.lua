@@ -5,6 +5,7 @@ local _G = _G
 local next = next
 local strsub = strsub
 local strmatch = strmatch
+local hooksecurefunc = hooksecurefunc
 
 local FontMap = {
 	worldzone = { object = _G.ZoneTextFont },
@@ -47,6 +48,47 @@ function E:MapFont(object, font, size, outline)
 	object.size = size
 	object.outline = outline
 end
+
+-- Apply the Objective Text font to every line type in the Blizzard objective tracker.
+local function UpdateObjectiveFonts()
+	if not E.db or not E.db.general or not E.db.general.fonts then
+		return
+	end
+
+	local opt = E.db.general.fonts.objective
+	local font, size, outline
+
+	if opt and opt.enable then
+		font = LSM:Fetch("font", opt.font)
+		size = opt.size
+		outline = opt.outline
+	end
+
+	local lineGroups = { WATCHFRAME_TIMERLINES, WATCHFRAME_ACHIEVEMENTLINES, WATCHFRAME_QUESTLINES }
+	for _, lines in next, lineGroups do
+		if lines then
+			for _, line in next, lines do
+				if line.text then
+					if font then
+						E:SetFont(line.text, font, size, outline)
+					else
+						line.text:SetFontObject(_G.WatchFontTemplate)
+					end
+				end
+
+				if line.dash then
+					if font then
+						E:SetFont(line.dash, font, size, outline)
+					else
+						line.dash:SetFontObject(_G.WatchFontTemplate)
+					end
+				end
+			end
+		end
+	end
+end
+
+hooksecurefunc("WatchFrame_Update", UpdateObjectiveFonts)
 
 function E:SetFont(obj, font, size, style, sR, sG, sB, sA, sX, sY, r, g, b, a)
 	if not obj then
@@ -141,6 +183,9 @@ function E:UpdateBlizzardFonts()
 		E:MapFont(FontMap.worldsubzone, NORMAL, (blizz and 24) or unscale or huge, outline)
 		E:MapFont(FontMap.worldzone, NORMAL, (blizz and 25) or unscale or mega, outline)
 	end
+
+	-- custom Objective Text font settings
+	UpdateObjectiveFonts()
 
 	-- custom font settings
 	for name, data in next, FontMap do
