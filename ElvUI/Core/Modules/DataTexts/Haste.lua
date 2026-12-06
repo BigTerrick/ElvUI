@@ -22,11 +22,17 @@ local SPELL_HASTE_TOOLTIP = SPELL_HASTE_TOOLTIP
 local haste
 local displayString, db = ""
 
+-- Use spell haste for healer roles and Balance Druids; E.Role is not defined in this ElvUI version.
+-- Balance has spec ID 102 in this ElvUI build and is classified as DAMAGER, not HEALER.
+local function IsSpellHaste()
+	return E.myrole == "HEALER" or E.myspecRole == "HEALER" or (E.myclass == "DRUID" and E.myspecID == 102)
+end
+
 local function OnEnter()
 	DT.tooltip:ClearLines()
 
 	local text, tooltip
-	if E.Role == "Caster" then
+	if IsSpellHaste() then
 		text = format("%s %d", SPELL_HASTE, haste)
 		tooltip = format(SPELL_HASTE_TOOLTIP, GetCombatRatingBonus(CR_HASTE_SPELL))
 	elseif E.myclass == "HUNTER" then
@@ -51,7 +57,7 @@ local function OnEnter()
 end
 
 local function OnEvent(self)
-	if E.Role == "Caster" then
+	if IsSpellHaste() then
 		haste = GetCombatRating(CR_HASTE_SPELL)
 	elseif E.myclass == "HUNTER" then
 		haste = GetCombatRating(CR_HASTE_RANGED)
@@ -71,7 +77,8 @@ local function ApplySettings(self, hex)
 		db = E.global.datatexts.settings[self.name]
 	end
 
-	displayString = strjoin("", db.NoLabel and "" or "%s", hex, "%." .. db.decimalLength .. "f%%|r")
+	-- Haste Rating is an integer; display it without decimal places or a percent sign.
+	displayString = strjoin("", db.NoLabel and "" or "%s", hex, "%d|r")
 end
 
 DT:RegisterDatatext(SPELL_HASTE_ABBR, L["Enhancements"], {
