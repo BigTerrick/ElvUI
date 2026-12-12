@@ -16,6 +16,9 @@ function NP:Update_RaidIcon(frame)
 	local db = self.db.units[frame.UnitType].raidTargetIndicator
 	local icon = frame.RaidIcon
 
+	-- child frames draw over their parent's textures, so parent the icon to the
+	-- health bar when it is shown, otherwise it is hidden behind the bar (#22)
+	icon:SetParent(frame.Health:IsShown() and frame.Health or frame)
 	icon:SetSize(db.size, db.size)
 
 	icon:ClearAllPoints()
