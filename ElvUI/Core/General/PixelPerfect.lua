@@ -1,7 +1,7 @@
 local E, L, V, P, G = unpack(ElvUI)
 local LC = E.Libs.Compat
 
-local min, max, format = min, max, format
+local min, max, format, abs = min, max, format, abs
 
 local UIParent = UIParent
 local GetScreenWidth = GetScreenWidth
@@ -119,4 +119,25 @@ function E:Scale(x)
 		local y = m > 1 and m or -m
 		return x - x % (x < 0 and y or -y)
 	end
+end
+
+-- Re-apply ElvUI's scale/size when the game window changes (#34)
+do
+	local pending
+	local watcher = CreateFrame("Frame")
+	watcher:RegisterEvent("DISPLAY_SIZE_CHANGED")
+	watcher:SetScript("OnEvent", function()
+		if pending then return end
+		pending = true
+		E:Delay(0.3, function()
+			pending = nil
+			if not E.screenWidth then return end
+
+			local scaleOff = abs(UIParent:GetScale() - E.global.general.UIScale) > 0.001
+			local sizeOff = abs(GetScreenWidth() - E.screenWidth) > 0.5 or abs(GetScreenHeight() - E.screenHeight) > 0.5
+			if scaleOff or sizeOff then
+				E:PixelScaleChanged("UI_SCALE_CHANGED")
+			end
+		end)
+	end)
 end
