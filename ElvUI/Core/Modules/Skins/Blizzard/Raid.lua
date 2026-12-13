@@ -44,7 +44,7 @@ function S:Blizzard_RaidUI()
 		_G.RaidFrameRaidInfoButton:Point("LEFT", anchor, "RIGHT", 2, 0)
 	end)
 
-	_G.RaidFrameConvertToRaidButton:Point("BOTTOMRIGHT", -6, 4)
+--	_G.RaidFrameConvertToRaidButton:Point("BOTTOMRIGHT", -6, 4)
 
 	for _, object in ipairs(StripAllTextures) do
 		local obj = _G[object]
