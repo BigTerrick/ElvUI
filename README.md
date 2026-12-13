@@ -1,12 +1,19 @@
 > **About this fork**
 > This is a fork of [Crumdidlyumshis/ElvUI](https://github.com/Crumdidlyumshis/ElvUI).
 > It contains the bug fixes made by **Apesquatch**, restored from a saved copy after his
-> GitHub account was removed. All credit for those fixes is his. The original code belongs
-> to its respective authors.
+> GitHub account was removed. All credit for those fixes is his. Later fixes were made by
+> [BigTerrick](https://github.com/BigTerrick), with contributions from
+> [LogicalNerd](https://github.com/LogicalNerd) (Objective Text font, #42).
+> The original code belongs to its respective authors.
+>
+> This fork is for bug fixes only; feature requests are out of scope. Issues are enabled here
+> for ElvUI and for the companion forks
+> [ElvUI_Enhanced](https://github.com/BigTerrick/ElvUI_Enhanced) and
+> [ElvUI_AddOnSkins](https://github.com/BigTerrick/ElvUI_AddOnSkins),
+> which don't have their own issue trackers.
 
-[![Game Version](https://img.shields.io/badge/wow-3.3.5-blue.svg)](https://github.com/ElvUI-WotLK)
+[![Game Version](https://img.shields.io/badge/wow-3.3.5-blue.svg)](https://github.com/BigTerrick/ElvUI)
 [![Discord](https://discordapp.com/api/guilds/259362419372064778/widget.png?style=shield)](https://discord.gg/UXSc7nt)
-[![GitHub Actions](https://github.com/Crumdidlyumshis/ElvUI/workflows/lint/badge.svg?branch=development&event=push)](https://github.com/Crumdidlyumshis/ElvUI/actions?query=workflow%3Alint+branch%3Adevelopment)
 
 # ElvUI - Wrath of the Lich King (3.3.5a)
 
@@ -43,16 +50,20 @@ This UI will arrange your interface to be more flexible and practical.
 
 ## Installation:
 
-1. Download **[Latest Version](https://github.com/ElvUI-WotLK/ElvUI/releases/latest)**
+This fork has no releases. The download below is always the latest code from the `development` branch.
+
+1. Download **[ElvUI (development branch)](https://github.com/BigTerrick/ElvUI/archive/refs/heads/development.zip)**
 2. Unpack the Zip file
-3. Open the folder "ElvUI-(#.##)"
-4. Copy (or drag and drop) **ElvUI** and **ElvUI_Options** into your Wow-Directory\Interface\AddOns
+3. Open the folder "ElvUI-development"
+4. Copy (or drag and drop) **ElvUI**, **ElvUI_Libraries** and **ElvUI_Options** into your Wow-Directory\Interface\AddOns
 5. Restart WoW
 
+To update, delete the old ElvUI, ElvUI_Libraries and ElvUI_Options folders from AddOns first, then repeat the steps. Your settings are stored in WTF and are kept.
+
 ## Plugins:
-[ElvUI_Enhanced](https://github.com/ElvUI-WotLK/ElvUI_Enhanced)
+[ElvUI_Enhanced](https://github.com/BigTerrick/ElvUI_Enhanced) ([download](https://github.com/BigTerrick/ElvUI_Enhanced/archive/refs/heads/master.zip))
 <br />
-[ElvUI_AddOnSkins](https://github.com/ElvUI-WotLK/ElvUI_AddOnSkins)
+[ElvUI_AddOnSkins](https://github.com/BigTerrick/ElvUI_AddOnSkins) ([download](https://github.com/BigTerrick/ElvUI_AddOnSkins/archive/refs/heads/master.zip))
 <br />
 [ElvUI_AuraBarsMovers](https://github.com/ElvUI-WotLK/ElvUI_AuraBarsMovers)
 <br />
@@ -137,28 +148,22 @@ ElvUI supports and contains language specific code for the following gameclients
 
 ## FAQ:
 
-### I would like to report a bug. What i need to do?
-Make sure you're using the latest version of [ElvUI](https://github.com/ElvUI-WotLK/ElvUI/releases/latest)
+### I would like to report a bug. What do I need to do?
+Make sure you're using the latest code from the [development branch](https://github.com/BigTerrick/ElvUI/archive/refs/heads/development.zip).
 <br />
-Describe your issue in as much detail as possible.
+If you can, check whether the problem still happens with only ElvUI enabled (`/edebug on`).
 <br />
-If your issue is graphical, please take some screenshots to illustrate it.
+Describe your issue in as much detail as possible: what you were doing and how to reproduce it.
 <br />
-What were you doing when the problem occurred?
+Include screenshots. If you get a Lua error, include its text (for example from BugSack).
 <br />
-Explain how people can reproduce the issue.
-<br />
-The more info you provide, the better and faster support you will receive.
+Then [open an issue](https://github.com/BigTerrick/ElvUI/issues/new). The more info you provide, the better and faster support you will receive.
 
 ### I would like to request a feature. Where do I go?
-This repository has been created to reproduce the original ElvUI functions.
-<br />
-If you want to request a feature, post in the [ElvUI_Enhanced](https://github.com/ElvUI-WotLK/ElvUI_Enhanced/issues)
-<br />
-If you want to request for a change to an existing **ElvUI** function, post in the [ElvUI_CustomTweaks](https://github.com/ElvUI-WotLK/ElvUI_CustomTweaks/issues)
+This fork only fixes bugs. Feature requests are out of scope.
 
-### I have a suggestion/problem with ElvUI_"PluginName". Where do I go?
-Create an issue at the bug tracker of [ElvUI](https://github.com/ElvUI-WotLK)_"PluginName" repository.
+### I have a problem with ElvUI_"PluginName". Where do I go?
+Problems with ElvUI_Enhanced and ElvUI_AddOnSkins are tracked in this repository. For any other plugin, use that plugin's own repository.
 
 ### ElvUI conflicting with "AddonName".
 Make sure you're using the latest available version of "AddonName" for WotLK before creating a ticket about it.
@@ -170,27 +175,21 @@ The only purpose of ElvUI-WotLK is to improve the backported version of ElvUI an
 ## FAQ RU:
 
 ### Я хочу сообщить о баге. Что мне нужно делать?
-Убедитесь что вы используете последнюю версию [ElvUI](https://github.com/ElvUI-WotLK/ElvUI/releases/latest)
+Убедитесь, что вы используете актуальный код из [ветки development](https://github.com/BigTerrick/ElvUI/archive/refs/heads/development.zip).
 <br />
-Детально опишите свою проблему.
+По возможности проверьте, воспроизводится ли проблема только с ElvUI (`/edebug on`).
 <br />
-Если ваша проблема носит визуальный характер, пожалуйста предоставьте скриншоты.
+Детально опишите проблему: что вы делали и как её воспроизвести.
 <br />
-Что вы делали, когда произошла ошибка?
+Приложите скриншоты. Если есть ошибка Lua, приложите её текст (например, из BugSack).
 <br />
-Опишите, как можно воспроизвести эту ошибку.
-<br />
-Чем больше информации о проблемы вы предоставите, тем быстрее вам помогут.
+Затем [создайте issue](https://github.com/BigTerrick/ElvUI/issues/new). Чем больше информации вы предоставите, тем быстрее вам помогут.
 
-### Я хотел бы попросить о добавлении возможности в ElvUI. Где написать?
-Данный репозиторий создан с целью воспроизведения оригинального функционал ElvUI.
-<br />
-Запросы на добавление нового функционала рассматриваются в репозитории [ElvUI_Enhanced](https://github.com/ElvUI-WotLK/ElvUI_Enhanced/issues)
-<br />
-Запросы на изменение существующего функционала **ElvUI** рассматриваются в репозитории [ElvUI_CustomTweaks](https://github.com/ElvUI-WotLK/ElvUI_CustomTweaks/issues)
+### Я хотел бы попросить о добавлении возможности. Где написать?
+Этот форк занимается только исправлением багов. Запросы на новый функционал не рассматриваются.
 
 ### У меня проблема с ElvUI_"ИмяПлагина". Где написать?
-Создайте запрос в репозитории баг-трекере [ElvUI](https://github.com/ElvUI-WotLK)_"ИмяПлагина".
+Проблемы с ElvUI_Enhanced и ElvUI_AddOnSkins принимаются в этом репозитории. По остальным плагинам обращайтесь в репозиторий самого плагина.
 
 ### ElvUI конфликтует с "ИмяАддона".
 Убедитесь, что вы используете последнюю доступную версию "ИмяАддона" для WotLK, перед тем как создать тикет о конфликте.
@@ -202,27 +201,21 @@ The only purpose of ElvUI-WotLK is to improve the backported version of ElvUI an
 ## FAQ  中文:
 
 ### 我想要报告一个问题，我需要做什么？
-确保你正在使用的是最新版本的[ElvUI]。(https://github.com/ElvUI-WotLK/ElvUI/releases/latest)
+请确认你使用的是 [development 分支](https://github.com/BigTerrick/ElvUI/archive/refs/heads/development.zip)的最新代码。
 <br />
-请尽可能清楚的描述你所遇到的问题。
+如果可以，请在只启用 ElvUI 的情况下测试问题是否仍然存在（`/edebug on`）。
 <br />
-如果你遇到的是关于图形方面的问题，请用一些截图来说明它。
+请尽可能详细地描述问题：你在做什么时出现了问题，以及如何复现。
 <br />
-你在做什么事情的时候这个问题发生了？
+请附上截图。如果有 Lua 错误，请附上错误文本（例如来自 BugSack）。
 <br />
-向我们说明如何可以复现这个问题。
-<br />
-你提供的信息越多，我们也可以更好更快的帮助你解决问题。
+然后[创建 issue](https://github.com/BigTerrick/ElvUI/issues/new)。你提供的信息越多，问题就能越快得到解决。
 
-### 我想要你们为ELvUI增加一个功能，我应该怎么做？
-本资料库的创建是为了复制源生的**ElvUI**功能。
-<br />
-如果你想要请求一个新的功能，将你的请求发布在[ElvUI_Enhanced](https://github.com/ElvUI-WotLK/ElvUI_Enhanced/issues)
-<br />
-如果你想要请求对现有**ElvUI**的功能进行修改，那么将你的请求发布在[ElvUI_CustomTweaks](https://github.com/ElvUI-WotLK/ElvUI_CustomTweaks/issues)
+### 我想要请求一个新功能，应该怎么做？
+本分支只修复 bug，不接受新功能请求。
 
-### 我对现有的ElvUI_"插件名称"有一些建议/问题，我应该怎么做？
-在[ElvUI](https://github.com/ElvUI-WotLK)中“插件名称”资料库中的问题跟踪器中创建一个问题。
+### 我对 ElvUI_"插件名称" 有问题，我应该怎么做？
+ElvUI_Enhanced 和 ElvUI_AddOnSkins 的问题请在本仓库中提交。其他插件请前往该插件自己的仓库。
 
 ### ElvUI跟“插件名称”有冲突。
 在提交表单之前确保你使用的是适用在魔兽世界·巫妖王之怒中的最新版本的“插件名称”。
