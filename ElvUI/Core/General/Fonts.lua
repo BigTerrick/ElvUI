@@ -49,6 +49,15 @@ function E:MapFont(object, font, size, outline)
 	object.outline = outline
 end
 
+-- WatchFontTemplate is a virtual XML template (not a global font object). The lines already point at GameFontHighlight,
+-- so SetFontObject is skipped as a no-op after SetFont; copy the font values directly instead
+local function RestoreObjectiveFont(fontString)
+	local default = _G.GameFontHighlight
+	fontString:SetFont(default:GetFont())
+	fontString:SetShadowColor(default:GetShadowColor())
+	fontString:SetShadowOffset(default:GetShadowOffset())
+end
+
 -- Apply the Objective Text font to every line type in the Blizzard objective tracker.
 local function UpdateObjectiveFonts()
 	if not E.db or not E.db.general or not E.db.general.fonts then
@@ -72,7 +81,7 @@ local function UpdateObjectiveFonts()
 					if font then
 						E:SetFont(line.text, font, size, outline)
 					else
-						line.text:SetFontObject(_G.WatchFontTemplate)
+						RestoreObjectiveFont(line.text)
 					end
 				end
 
@@ -80,7 +89,7 @@ local function UpdateObjectiveFonts()
 					if font then
 						E:SetFont(line.dash, font, size, outline)
 					else
-						line.dash:SetFontObject(_G.WatchFontTemplate)
+						RestoreObjectiveFont(line.dash)
 					end
 				end
 			end
