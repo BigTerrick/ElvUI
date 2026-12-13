@@ -4,7 +4,7 @@ local LC = E.Libs.Compat
 
 local _G = _G
 local next, unpack = next, unpack
-local format, strjoin = format, strjoin
+local format, strjoin, gsub = format, strjoin, gsub
 local wipe, sort, tinsert = wipe, sort, tinsert
 local utf8sub = string.utf8sub
 
@@ -95,6 +95,11 @@ local function GetInstanceImages(...)
 	end
 end
 
+-- calendar names can differ from lockout names (e.g. "Ruby Sanctum" vs "The Ruby Sanctum"), so retry without a leading "The "
+local function GetInstanceIcon(name)
+	return instanceIconByName[name] or instanceIconByName[gsub(name, "^The ", "")]
+end
+
 local krcntw = E.locale == "koKR" or E.locale == "zhCN" or E.locale == "zhTW"
 local difficultyTag = { -- RNormal, Heroic
 	(krcntw and _G.PLAYER_DIFFICULTY1) or utf8sub(_G.PLAYER_DIFFICULTY1, 1, 1), -- N
@@ -163,9 +168,8 @@ local function OnEnter()
 			if isRaid or isDungeon then
 				local sortName = name .. difficulty
 				local difficultyLetter = difficultyTag[difficulty]
-				local buttonImg = instanceIconByName[name]
-						and format("|T%s:20:20:0:0:96:96:0:64:0:64|t ", instanceIconByName[name])
-					or ""
+				local icon = GetInstanceIcon(name)
+				local buttonImg = icon and format("|T%s:20:20:0:0:96:96:0:64:0:64|t ", icon) or ""
 
 				tinsert(
 					lockedInstances[isRaid and "raids" or "dungeons"],
