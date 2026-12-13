@@ -35,6 +35,15 @@ function S:Blizzard_RaidUI()
 	S:HandleButton(_G.RaidFrameRaidBrowserButton)
 	S:HandleButton(_G.RaidFrameReadyCheckButton)
 
+	-- Blizzard only re-anchors Raid Info to the Ready Check button for the leader/assistants,
+	-- otherwise it stays on the Convert to Raid button, which we moved, so it floats off the frame (#10)
+	hooksecurefunc("RaidGroupFrame_Update", function()
+		local isLeader = IsRaidLeader() or IsRaidOfficer()
+		local anchor = isLeader and _G.RaidFrameReadyCheckButton or _G.RaidFrameRaidBrowserButton
+		_G.RaidFrameRaidInfoButton:ClearAllPoints()
+		_G.RaidFrameRaidInfoButton:Point("LEFT", anchor, "RIGHT", 2, 0)
+	end)
+
 	_G.RaidFrameConvertToRaidButton:Point("BOTTOMRIGHT", -6, 4)
 
 	for _, object in ipairs(StripAllTextures) do
