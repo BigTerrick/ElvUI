@@ -100,39 +100,50 @@ To update, delete the old ElvUI, ElvUI_Libraries and ElvUI_Options folders from 
 
     /ec or /elvui     Toggle the configuration GUI.
     /rl or /reloadui  Reload the whole UI.
-    /moveui           Open the movable frames options.
+    /moveui           Open the movable frames options. (alias: /emove)
+    /resetui          If no argument is provided it will reset all frames to their default positions.
+                      If an argument is provided it will reset only that frame. (alias: /ereset)
+                          example: /resetui uf (resets all unitframes)
+    /kb               Toggle keybind mode (only available when the ElvUI action bars are enabled).
     /bgstats          Toggles Battleground datatexts to display info when inside a battleground.
-    /hellokitty       Enables the Hello Kitty theme (can be reverted by repeating the command).
-    /hellokittyfix    Fixes any colors or borders to default after using /hellokitty. Optional Use.
-    /harlemshake      Enables Harlem Shake april fools joke. (DO THE HARLEM SHAKE!)
     /egrid            Toggles visibility of the grid for helping placement of thirdparty addons.
-    /farmmode         Toggles the Minimap Farmmode.
+                          usage: /egrid or /egrid <size> (4 to 256, for example /egrid 64)
     /in               The input of how many seconds you want a command to fire.
                           usage: /in <seconds> <command>
                           example: /in 1.5 /say hi
-    /enable           Enable an Addon.
-                          usage: /enable <addon>
-                          example: /enable AtlasLoot
-    /disable          Disable an Addon.
-                          usage: /disable <addon>
-                          example: /disable AtlasLoot
+    /ehelp            Lists ElvUI's commands in chat. (alias: /ecommands)
+    /estatus          Opens the Status Report window (ElvUI version, settings and plugin versions).
+                      Include its output when reporting a bug.
+    /efixdb           Re-runs the database conversion for your profile and reloads the UI.
+    /ishd             Checks whether the HD "Interface Windows" patch is enabled.
+    /eblizzard        Re-enables the Blizzard addons that ElvUI disabled.
+    /cleanguild       WARNING: removes guild members. Uninvites offline members who match the filters.
+                          usage: /cleanguild <minLevel>, <minDays>, [<minRankIndex>]
 
     ---------------------------------------------------------------------------------------------------------------
     -- Development ------------------------------------------------------------------------------------------------
     ---------------------------------------------------------------------------------------------------------------
-    /etrace           Toggles events window.
-    /edebug on      Enable luaerrors and disable all AddOns except ElvUI.
-    /edebug off     Disable luaerrors and re-enable all AddOns disabled within that session.
+    /edebug on        Enable luaerrors and disable all AddOns except ElvUI.
+    /edebug off       Disable luaerrors and re-enable all AddOns disabled within that session.
     /cpuimpact        Toggles calculations of CPU Impact. Type /cpuimpact to get results when you are ready.
     /cpuusage         Calculates and dumps CPU usage differences (module: all, showall: false, minCalls: 15, delay: 5).
+    /ecpu             Loads the ElvUI_CPU addon.
     /frame            Command to grab frame information when mouseing over a frame or when inputting the name.
                           usage: /frame (when mousing over frame) or /frame <name>
                           example: /frame WorldFrame
     /framelist        Dumps frame level information with children and parents. Also places info into copy box.
-    /framestack       Toggles dynamic mouseover frame displaying frame name and level information.
-    /resetui          If no argument is provided it will reset all frames to their default positions.
-                      If an argument is provided it will reset only that frame.
-                          example: /resetui uf (resets all unitframes)
+    /getpoint         Prints a frame's anchor point (mouseover or /getpoint <name>).
+    /childlist        Lists a frame's child frames (mouseover or /childlist <name>).
+    /reglist          Lists a frame's regions (textures and font strings) (mouseover or /reglist <name>).
+    /texlist          Lists a frame's textures (mouseover or /texlist <name>).
+
+    Blizzard debug tools (not part of ElvUI):
+    /etrace           Toggles Blizzard's Event Trace window.
+    /framestack       Toggles Blizzard's Frame Stack mouseover tooltip.
+
+    ElvUI_Enhanced:
+    /analyze          Prints a frame's name and its named children (mouseover or /analyze <name>).
+    /profile          Toggles the scriptProfile CVar (CPU profiling) and reloads the UI.
 
 
 ## Languages:
@@ -156,6 +167,8 @@ If you can, check whether the problem still happens with only ElvUI enabled (`/e
 Describe your issue in as much detail as possible: what you were doing and how to reproduce it.
 <br />
 Include screenshots. If you get a Lua error, include its text (for example from BugSack).
+<br />
+Include a screenshot of your `/estatus` window with every bug report.
 <br />
 Then [open an issue](https://github.com/BigTerrick/ElvUI/issues/new). The more info you provide, the better and faster support you will receive.
 
@@ -183,6 +196,8 @@ The only purpose of ElvUI-WotLK is to improve the backported version of ElvUI an
 <br />
 Приложите скриншоты. Если есть ошибка Lua, приложите её текст (например, из BugSack).
 <br />
+К каждому отчёту о баге приложите скриншот окна `/estatus`.
+<br />
 Затем [создайте issue](https://github.com/BigTerrick/ElvUI/issues/new). Чем больше информации вы предоставите, тем быстрее вам помогут.
 
 ### Я хотел бы попросить о добавлении возможности. Где написать?
@@ -208,6 +223,8 @@ The only purpose of ElvUI-WotLK is to improve the backported version of ElvUI an
 请尽可能详细地描述问题：你在做什么时出现了问题，以及如何复现。
 <br />
 请附上截图。如果有 Lua 错误，请附上错误文本（例如来自 BugSack）。
+<br />
+每个问题报告都请附上 `/estatus` 窗口的截图。
 <br />
 然后[创建 issue](https://github.com/BigTerrick/ElvUI/issues/new)。你提供的信息越多，问题就能越快得到解决。
 
