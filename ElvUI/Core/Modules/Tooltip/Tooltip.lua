@@ -1009,6 +1009,25 @@ function TT:RepositionBNET(frame, _, anchor)
 	end
 end
 
+-- 3.3.5 can hide a cursor-anchored unit tooltip a frame after it was built when
+-- moving quickly between unit frames. If the mouse is still over the frame, rebuild it.
+function TT:RestoreUnitTooltip(frame)
+	if MouseIsOver(frame) and not GameTooltip:GetOwner() then
+		UnitFrame_OnEnter(frame)
+	end
+end
+
+function TT:GameTooltip_OnHide()
+	if not TT.db or not TT.db.cursorAnchor then
+		return
+	end
+
+	local frame = GetMouseFocus()
+	if frame and frame.unit and MouseIsOver(frame) then
+		E:Delay(0.02, TT.RestoreUnitTooltip, TT, frame)
+	end
+end
+
 function TT:Initialize()
 	TT.db = E.db.tooltip
 
@@ -1061,6 +1080,7 @@ function TT:Initialize()
 	TT:SecureHook(GameTooltip, "SetUnitBuff", "SetUnitAura")
 	TT:SecureHook(GameTooltip, "SetUnitDebuff", "SetUnitAura")
 	TT:SecureHookScript(GameTooltip, "OnTooltipCleared", "GameTooltip_OnTooltipCleared")
+	TT:SecureHookScript(GameTooltip, "OnHide", "GameTooltip_OnHide") -- restore cursor-anchored unit tooltips hidden by the client
 	TT:SecureHookScript(GameTooltip.StatusBar, "OnValueChanged", "GameTooltipStatusBar_OnValueChanged")
 
 	TT:SecureHook(GameTooltip, "Hide", "GameTooltip_Hide") -- dont use OnHide use Hide directly
