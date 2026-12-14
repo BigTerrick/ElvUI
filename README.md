@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="media/ElvUILogoLarge.png" alt="ElvUI 7" width="250">
+</p>
+
 > **About this fork**
 > This is a fork of [Crumdidlyumshis/ElvUI](https://github.com/Crumdidlyumshis/ElvUI).
 > It contains the bug fixes made by **Apesquatch**, restored from a saved copy after his
