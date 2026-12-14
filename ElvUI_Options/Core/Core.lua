@@ -257,6 +257,8 @@ local DEVELOPERS = {
 		0.68,
 		0.32
 	),
+	"ApeSquatch",
+	E:TextureString([[Interface\Icons\INV_Shield_30]], ":21:21:0:0:64:64:5:59:5:59") .. " |cffFE5C00BigTerrick|r",
 }
 
 local TESTERS = {
@@ -286,6 +288,7 @@ local TESTERS = {
 	E:TextureString([[Interface\Icons\Inv_Staff_30]], ":21:21:0:0:64:64:5:59:5:59") .. " Loon - For being right",
 	E:TextureString([[Interface\Icons\Inv_Misc_Monsterclaw_04]], ":21:21:0:0:64:64:5:59:5:59")
 		.. " |cffFF7D0ABladesdruid|r - AKA SUPERBEAR",
+	E:TextureString([[Interface\Icons\INV_Shield_30]], ":21:21:0:0:64:64:5:59:5:59") .. " |cffFE5C00BigTerrick|r",
 }
 
 local DONATORS = {
@@ -378,33 +381,21 @@ for index, data in
 	next,
 	{
 		{ key = "discord", name = L["Discord"], url = "https://discord.gg/UXSc7nt" },
-		{ key = "issues", name = L["Ticket Tracker"], url = "https://github.com/ElvUI-WotLK/ElvUI/issues" },
-		{ key = "wiki", name = L["Wiki"], url = "https://github.com/ElvUI-WotLK/ElvUI/wiki" },
+		{ key = "issues", name = L["Ticket Tracker"], url = "https://github.com/BigTerrick/ElvUI/issues" },
 		{
 			key = "master",
 			name = L["Master Version"],
-			url = "https://github.com/ElvUI-WotLK/ElvUI/archive/refs/heads/master.zip",
+			url = "https://github.com/BigTerrick/ElvUI/archive/refs/heads/development.zip",
 		},
 		{
 			key = "dev",
 			name = L["Development Version"],
-			url = "https://github.com/ElvUI-WotLK/ElvUI/archive/refs/heads/development.zip",
+			url = "https://github.com/BigTerrick/ElvUI/archive/refs/heads/development.zip",
 		},
 		{
 			key = "changelog",
 			name = L["Changelog"],
-			url = "https://github.com/ElvUI-WotLK/ElvUI/blob/development/CHANGELOG.md",
-		},
-		{
-			key = "customTexts",
-			name = L["Custom Texts"],
-			url = "https://github.com/ElvUI-WotLK/ElvUI/wiki/custom-texts",
-		},
-		{ key = "paging", name = L["Action Paging"], url = "https://github.com/ElvUI-WotLK/ElvUI/wiki/paging" },
-		{
-			key = "performance",
-			name = L["Performance"],
-			url = "https://github.com/ElvUI-WotLK/ElvUI/wiki/performance-optimization",
+			url = "https://github.com/BigTerrick/ElvUI/commits/development",
 		},
 	}
 do

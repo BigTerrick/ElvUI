@@ -134,8 +134,9 @@ L["Elite"] = true
 L["ElvUI has a dual spec feature which allows you to load different profiles based on your current spec on the fly. You can enable it in the profiles tab."] =
 	true
 L["ElvUI Installation"] = true
-L["ElvUI is five or more revisions out of date. You can download the newest version from tukui.org."] = true
-L["ElvUI is out of date. You can download the newest version from tukui.org."] = true
+L["ElvUI is five or more revisions out of date. You can download the newest version from https://github.com/BigTerrick/ElvUI"] = true
+L["ElvUI is out of date. You can download the newest version from https://github.com/BigTerrick/ElvUI"] = true
+L["ElvUI is out of date. Download the newest version from the link below."] = true
 L["ElvUI Plugin Installation"] = true
 L["Status"] = true
 L["ElvUI Version:"] = true
@@ -229,7 +230,7 @@ L["List of installations in queue:"] = true
 L["Loadouts"] = true
 L["Location"] = true
 L["Lock"] = true
-L["LOGIN_MSG"] = ("Welcome to *ElvUI|r version *%s|r, type */ec|r to access the in-game configuration menu. If you are in need of technical support you can visit us at https://tukui.org or join our Discord: https://discord.tukui.org"):gsub(
+L["LOGIN_MSG"] = ("Welcome to *ElvUI|r version *%s|r, type */ec|r to access the in-game configuration menu. If you are in need of technical support you can join our Discord: https://discord.gg/UXSc7nt"):gsub(
 	"*",
 	E.InfoColor
 )
@@ -253,7 +254,7 @@ L["MT Frames"] = true
 L["Mythic+ Best Run:"] = true
 L["Mythic+ Score:"] = true
 L["Naval Mission(s) Report:"] = true
-L["Need help? Join our Discord: https://discord.tukui.org"] = true
+L["Need help? Join our Discord: https://discord.gg/UXSc7nt"] = true
 L["New Mail"] = true
 L["New Profile will create a fresh profile for this character."] = true
 L["New Profile"] = true
@@ -473,6 +474,4 @@ L["EHELP_COMMANDS"] = ([=[Here is a list of all important *ElvUI|r commands:
  */egrid|r ^64|r or ^128|r or ^256|r  -  Toggle a pixel grid.
  */edebug|r ^on|r or ^off|r  -  Disable all AddOns except ElvUI.
   NOTE: */edebug|r ^off|r will re-enable the addons disabled from using */edebug|r ^on|r within that session.
- */guildlist|r ^minPlayers|r  -  Dumps the sorted list of guilds from the finder.
- */guildapply|r ^"message"|r  -  Applies to the top 5 new guilds with an optional message.
 ]=]):gsub("*", E.InfoColor):gsub("%^", E.InfoColor2)
