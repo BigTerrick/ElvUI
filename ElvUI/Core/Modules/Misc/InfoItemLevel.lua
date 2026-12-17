@@ -36,6 +36,11 @@ local InspectItems = {
 
 local numInspectItems = #InspectItems
 
+-- remember whose inspect data the client holds (other addons, like GearScore, call NotifyInspect too)
+hooksecurefunc("NotifyInspect", function(unit)
+	M.lastInspectGUID = unit and UnitGUID(unit) or nil
+end)
+
 local whileOpenEvents = {
 	UPDATE_INVENTORY_DURABILITY = true,
 }
@@ -73,6 +78,15 @@ function M:UpdateInspectInfo(event, arg1)
 	local frame = _G.InspectFrame
 	if not frame then
 		return
+	end
+
+	if event == "INSPECT_TALENT_READY" then
+		-- ignore inspects that were started for someone else (e.g. by GearScore on mouseover)
+		if not frame.unit or M.lastInspectGUID ~= UnitGUID(frame.unit) then
+			return
+		end
+
+		arg1 = frame:IsShown() and UnitGUID(frame.unit) or nil
 	end
 
 	if event == "UNIT_MODEL_CHANGED" or event == "FAKE_INSPECT_UPDATE" then
@@ -184,6 +198,7 @@ function M:ToggleItemLevelInfo(setupCharacterPage, config)
 
 	if E.db.general.itemLevel.displayInspectInfo then
 		M:RegisterEvent("INSPECT_READY", "UpdateInspectInfo")
+		M:RegisterEvent("INSPECT_TALENT_READY", "UpdateInspectInfo")
 		M:RegisterEvent("UNIT_MODEL_CHANGED", "UpdateInspectInfo")
 
 		if config then
@@ -191,6 +206,7 @@ function M:ToggleItemLevelInfo(setupCharacterPage, config)
 		end
 	else
 		M:UnregisterEvent("INSPECT_READY")
+		M:UnregisterEvent("INSPECT_TALENT_READY")
 		M:UnregisterEvent("UNIT_MODEL_CHANGED")
 		M:ClearPageInfo(_G.InspectFrame, "Inspect")
 	end
@@ -243,7 +259,7 @@ function M:UpdateAverageString(frame, which, iLevelDB)
 		avgItemLevel = E:CalculateAverageItemLevel(iLevelDB, frame.unit)
 	end
 
-	if avgItemLevel and (not charPage or not E:IsAddOnEnabled("DejaCharacterStats")) then
+	if avgItemLevel and (not charPage or (not E:IsAddOnEnabled("DejaCharacterStats") and GearScore_GetScore)) then
 		if charPage then
 			frame.ItemLevelText:SetText(avgTotal)
 

@@ -10,6 +10,7 @@ local next, max, wipe, gsub = next, max, wipe, gsub
 
 local GetCVarBool = GetCVarBool
 local GetItemInfo = GetItemInfo
+local GetItemQualityColor = GetItemQualityColor
 local GetInventoryItemTexture = GetInventoryItemTexture
 local GetInventoryItemLink = GetInventoryItemLink
 local UnitIsUnit = UnitIsUnit
@@ -139,6 +140,21 @@ function E:GetGearSlotInfo(unit, slot, deepScan)
 		end
 	end
 
+	-- 3.3.5a tooltips have no "Item Level" line, so read it from the item itself
+	if hasItem and not slotInfo.iLvl then
+		local link = GetInventoryItemLink(unit, slot)
+		if link then
+			local _, _, quality, iLvl = GetItemInfo(link)
+			slotInfo.iLvl = iLvl
+			if deepScan and quality and slotInfo.itemLevelColors then
+				local r, g, b = GetItemQualityColor(quality)
+				slotInfo.itemLevelColors[1] = r
+				slotInfo.itemLevelColors[2] = g
+				slotInfo.itemLevelColors[3] = b
+			end
+		end
+	end
+
 	tt:Hide()
 
 	return slotInfo
@@ -148,10 +164,6 @@ end
 function E:CalculateAverageItemLevel(iLevelDB, unit)
 	local spec = GetInspectSpecialization(unit)
 	local total = 0
-
-	if not spec or spec == 0 then
-		return
-	end
 
 	-- Armor
 	for _, id in next, ARMOR_SLOTS do
