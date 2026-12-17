@@ -12,6 +12,7 @@ local UnitGUID = UnitGUID
 local CreateFrame = CreateFrame
 
 local GetItemLevelColor = LC.GetItemLevelColor
+local GetInventoryItemTexture = GetInventoryItemTexture
 
 local InspectItems = {
 	"HeadSlot",
@@ -102,6 +103,7 @@ function M:UpdateInspectInfo(event, arg1)
 	end
 
 	if arg1 then -- model changed but no guid???
+		M.inspectRetries = 0
 		M.InspectTimer = E:ScheduleTimer(M.UpdatePageInfo, 0.2, M, frame, "Inspect", arg1)
 	end
 end
@@ -336,6 +338,11 @@ do
 					M:TryGearAgain(frame, which, i, true, iLevelDB, inspectItem)
 				else
 					M:UpdatePageStrings(i, iLevelDB, inspectItem, slotInfo, which)
+
+					-- item is equipped but the client has no data for it yet
+					if which == "Inspect" and not slotInfo.iLvl and GetInventoryItemTexture(unit, i) then
+						waitForItems = true
+					end
 				end
 			end
 		end
@@ -346,6 +353,12 @@ do
 
 		if waitForItems then
 			E:Delay(0.1, M.UpdateAverageString, M, frame, which, iLevelDB)
+
+			-- look again shortly, a few times at most
+			if which == "Inspect" and (M.inspectRetries or 0) < 30 then
+				M.inspectRetries = (M.inspectRetries or 0) + 1
+				M.InspectTimer = E:ScheduleTimer(M.UpdatePageInfo, 1, M, frame, which, guid)
+			end
 		else
 			M:UpdateAverageString(frame, which, iLevelDB)
 		end
